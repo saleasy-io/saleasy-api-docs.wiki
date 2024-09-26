@@ -22,4 +22,13 @@ POST https://api.apollo.io/api/v1/people/bulk_match
 # Definition 
 
 
+Parameter | Description | Example
+-- | -- | --
+first_name (optional) | The person's first name | Tim
+last_name (optional) | The person's last name | Zheng
+
+
+
+
+
 
