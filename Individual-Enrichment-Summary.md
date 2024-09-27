@@ -1,34 +1,41 @@
-POST https://api-staging.saleasy.io/api/v1/apilogin
+GET {{base_url}}/api/v1/eapi/enrichment/status/_id
 
 # Input 
  `{`
-    `"apikey":"xxxxxxxxxxxxx",`
-    `"apisecret":"xxxxxxxxxxxxxxx"`
+    `{{base_url}}/api/v1/eapi/enrichment/status/_id`<br>
+    `_id retrieved from "enrichment" response`<br>
 `}`
 # Output 
-{
-`"message": "Logged in successfully",`
-    `"data": {`
-        `"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1OWU0NTBiZjJkNjg2MDRhZWYzODgwMCIsIm5hbWUiOiJSaXNoaSBLdW1hciIsInJvbGVTbHVnIjoic3VwZXJhZG1pbiIsIm9yZ2FuaXNhdGlvbklkIjoiNjU5NjcwZTk5MDkwZGQ4MDE3MjMyYjRkIiwidHlwZSI6ImFwaSIsImlhdCI6MTcyNzMyNTAyMzUzMiwiZXhwIjoxNzI3MzI1MTA5OTMyfQ.UJhJs9gVrSF6FThvCdMkyEZQp3hij72EVWL_0uXxPkw",`
-        `"email": "rishi@saleasy.io",`
-        `"name": "Rishi Kumar",`
-        `"image": "https://lh3.googleusercontent.com/a/ACg8ocKHDAVu6WWlmcGmQaYE18NAuF_T1HFnhMrMEN1Y996v=s96-c",`
-        `"roleSlug": "superadmin",`
-        `"logo": "https://static.wixstatic.com/ficons/7dee08_2b93d2adbb31425596a7264d2522eb8b%7Emv2.ico",`
-        `"id": "659e450bf2d68604aef38800"`
+`{`<br>
+    `"message": "Enrichment retrieved successfully.",`<br>
+    `"data": {`<br>
+      `  "_id": "66f0da43d885b2a3a562d708",`<br>
+        `"log_subtype": "ai",`<br>
+       ` "p_content":` [<br>
+          `  {`<br>
+               ` "uid": "66f0f8ff5bc56413c1c3718f",`<br>
+               ` "url": "https://in.linkedin.com/in/deepigoyal",`<br>
+               ` "name": "deepender goyal ",`<br>
+               ` "company_name": "zomato"`<br>
+           ` }`<br>
+        `],`<br>
+        `"stage": 4`<br>
     `}`
 `}`
-
 # Definition 
 
 
-Parameter | Description | Example
--- | -- | --
-first_name (optional) | The person's first name | Tim
-last_name (optional) | The person's last name | Zheng
-
-
-
-
+| **Field**                | **Type**    | **Purpose**                                    | **Sample**                                                      |
+|--------------------------|-------------|------------------------------------------------|-----------------------------------------------------------------|
+| `message`                | `string`    | Response message indicating success             | `"Enrichment retrieved successfully."`                          |
+| `data`                   | `object`    | Contains enrichment log details                 | `{...}` (see below for detailed structure)                      |
+| `_id`                | `string`    | Unique identifier for the enrichment entry   | `"66f0da43d885b2a3a562d708"`                                   |
+| `log_subtype`        | `string`    | Subtype of the log                           | `"ai"`                                                         |
+|  `p_content`          | `list`      | Array of processed content                   | `[...]` (see below for detailed structure)                      |
+| `uid`              | `string`    | Unique identifier for the processed content | `"66f0f8ff5bc56413c1c3718f"`                                   |
+| `url`              | `string`    | LinkedIn profile URL                        | `"https://in.linkedin.com/in/deepigoyal"`                     |
+| `name`             | `string`    | Name of the individual                      | `"deepender goyal "`                                           |
+| `company_name`     | `string`    | Name of the associated company              | `"zomato"`                                                    |
+| `stage`              | `string`   | Current stage of enrichment                  | `4`                                                            |
 
 
