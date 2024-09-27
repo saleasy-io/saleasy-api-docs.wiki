@@ -149,20 +149,32 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `data`                   | `object`      | Contains profile details                        | `{...}` (see below for detailed structure)                      |
 #### Data Structure in `data`:
 
-| **Field**              | **Type**      | **Purpose**                                  | **Sample**                                                      |
-|------------------------|---------------|----------------------------------------------|-----------------------------------------------------------------|
-| `└ name`               | `string`      | Name of the individual                       | `"Deepinder Goyal"`                                             |
-| `└ position`           | `string`      | Current position of the individual           | `"Building Zomato"`                                             |
-| `└ current_company`     | `string`      | Name of the current company                  | `"Zomato Limited"`                                              |
-| `└ linkedin`           | `string`      | LinkedIn profile URL                         | `"https://www.linkedin.com/in/deepigoyal/"`                     |
-| `└ twitter`            | `string`      | Twitter profile URL                          | `"https://x.com/deepigoyal"`                                    |
-| `└ instagram`          | `string`      | Instagram profile URL                        | `"https://www.instagram.com/deepigoyal/"`                       |
-| `└ email`              | `string`      | Email address of the individual              | `"deepinder@zomato.com"`                                        |
-| `└ phone`              | `string`      | Phone number of the individual               | `"+919958050291"`                                               |
-| `└ age`                | `string`      | Age of the individual                        | `"41"`                                                          |
-| `└ location`           | `string`      | Current location of the individual           | `"Gurgaon, Haryana, India"`                                     |
-| `└ education`          | `html string` | Educational background                       | `"Indian Institute of Technology, Delhi (2000 - 2005)"`         |
-| `└ experience`         | `object`      | Overview of work experience                  | `{...}` (see below for detailed structure)                      |
+| **Field**        | **Type**          | **Purpose**                                     | **Sample**                                                      |
+|------------------|-------------------|-------------------------------------------------|------------------------------------------------------------------|
+| `people`         | `object`          | Object holding information about the person     | `{...}` (see below for detailed structure)                       |
+| `└ about_more`         | `html string` | Additional personal details in HTML format     | `"<p>Some detailed bio information here.</p>"`                  |
+| `└ about_more_company` | `html string` | Additional company details in HTML format      | `"<p>Details about company here.</p>"`                          |
+#### Data Structure in `people`:
+
+| **Field**                | **Type**     | **Purpose**                                     | **Sample**                                                      |
+|--------------------------|--------------|-------------------------------------------------|------------------------------------------------------------------|
+| `source_urls`            | `list`       | List of URLs where user information is sourced  | `["https://www.thecompanycheck.com/people-profile/deepinder-goyal/02613583", ...]` |
+| `_id`                    | `string`     | Unique identifier for the user                  | `"65fbc921594e900b1cfa1fb6"`                                     |
+| `about`                  | `string`     | Brief information about the user                | `null`                                                          |
+| `about_more`             | `list`       | Detailed information about the user             | `["<ul>...</ul>", "<strong>Current appointment</strong> ..."]`    |
+| `avatar`                 | `string`     | URL to the user's avatar image                  | `"https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2"` |
+| `l_education`            | `list`       | List of educational background                  | `[{...}]` (see below for detailed structure)                     |
+| `l_experience`           | `list`       | List of professional experience                 | `[{...}]` (see below for detailed structure)                     |
+| `l_position`             | `string`     | Current position the user holds                 | `"Building Zomato"`                                              |
+| `name`                   | `string`     | Full name of the user                           | `"Deepinder Goyal"`                                              |
+| `position`               | `string`     | User's current role                             | `"Building Zomato"`                                              |
+| `url`                    | `string`     | LinkedIn profile URL                            | `"https://www.linkedin.com/in/deepigoyal/"`                      |
+| `user_activity`          | `list`       | Recent activities of the user                   | `["<ul>...</ul>"]`                                               |
+| `current_company:company_id` | `string`  | ID of the current company                       | `"zomato"`                                                       |
+| `city`                   | `string`     | City where the user resides                     | `"India"`                                                        |
+| `country_code`           | `string`     | User's country code                             | `"IN"`                                                           |
+| `education`              | `list`       | User's educational background                   | `[{...}]` (see below for detailed structure)                     |
+| experience           | list   | List of work experiences.                                                                                                                                                                                                                                                                                                                                          |
 
 #### Data Structure in `education`:
 
