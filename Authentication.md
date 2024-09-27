@@ -10,7 +10,7 @@ POST {{base_url}}/api/v1/apilogin
 `"message": "Logged in successfully",`<br>
     `"data": {`<br>
         `"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCITAyMzUzMiwiZXhwIjoxNzI3MzI1MTA5OTMyfQ.UJhJs9gVrSF6FThvCdMkyEZQp3hij72EVWL_0uXxPkw",`<br>
-        `"email": "rishi@saleasy.io",`<br>
+        `"email": "xxxx@xxxxx",`<br>
         `"name": "Rishi Kumar",`<br>
         `"image": "https://lh3.googleusercontent.com/a/ACg8ocKHDAVu6WWlmcGmQaYE18NAuF_T1HFnhMrMEN1Y996v=s96-c",`<br>
         `"roleSlug": "superadmin",`<br>
