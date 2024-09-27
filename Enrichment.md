@@ -2,7 +2,7 @@ POST {{base_url}}/api/v1/eapi/enrichment
 
 # Input 
  `{`
-    `"data":[["Deepinder Goyal","Zomato"]]`
+    `"data":[["Deepinder Goyal","Zomato"],["Rishi Kumar","Saleasy.io"]]`
 `}`
 # Output 
 `{`<br>
@@ -15,35 +15,8 @@ POST {{base_url}}/api/v1/eapi/enrichment
         `"log_type": "enrichment_data",`<br>
         `"log_subtype": "ai",`<br>
         `"log_source": "api",`<br>
-        `"log_content": `[`<br>
-            `[`<br>
-                `"_id",`<br>
-                `"first_name",`<br>
-                `"last_name",`<br>
-                `"email",`<br>
-                `"phone",`<br>
-                `"linkedin_url",`<br>
-               `"company_name",`<br>
-                `"designation",`<br>
-                `"skill",`<br>
-                `"location"`<br>
-            `],`<br>
-            `[`<br>
-                "yn3ff",`<br>
-                `"Deepinder Goyal",`<br>
-                `"",`<br>
-                `"",`<br>
-                `"",`<br>
-                `"",`<br>
-                `"Zomato",`<br>
-                `"",`<br>
-                `"",`<br>
-                `""`<br>
-            `]`<br>
-        `],`<br>
         `"log_content_count": 1,`<br>
         `"log_content_fcount": 0,`<br>
-        `"p_content": [],`<br>
         `"stage": 0,`<br>
         `"emailSent": false,`<br>
         `"organisationId": "659670e99090dd8017232b4d",`<br>
@@ -51,7 +24,6 @@ POST {{base_url}}/api/v1/eapi/enrichment
         `"_id": "66f637979a3381e96f3a9767",`<br>
         `"createdAt": "2024-09-27T04:41:59.598Z",`<br>
         `"updatedAt": "2024-09-27T04:41:59.598Z",`<br>
-        `"__v": 0`<br>
     `}`<br>
 `}`<br>
 
@@ -69,18 +41,16 @@ POST {{base_url}}/api/v1/eapi/enrichment
 | `log_type`         | `string`    | Type of log                                    | `"enrichment_data"`                                             |
 | `log_subtype`      | `string`    | Subtype of log                                 | `"ai"`                                                          |
 | `log_source`       | `string`    | Source of the log                              | `"api"`                                                         |
-| `log_content`      | `list`      | Enrichment data in a nested list format        | `[[ "_id", "first_name", "last_name", "email", "phone", "linkedin_url", "company_name", "designation", "skill", "location" ], [ "yn3ff", "Deepinder Goyal", "", "", "", "", "Zomato", "", "", "" ]]` |
-| `log_content_count`| `integer`   | Number of rows in `log_content`                | `1`                                                            |
-| `log_content_fcount`| `integer`  | Number of failed rows in `log_content`         | `0`                                                            |
-| ` p_content`        | `list`      | Additional processed content                   | `[]`                                                           |
+| `log_content_count`| `integer`   | Number of enrichment requested               | `1`                                                            |
+| `log_content_fcount`| `integer`  | Number of enrichment succeeded          | `0`                                                                                                                  |
 | ` stage`            | `integer`   | Current stage of enrichment                    | `0`                                                            |
 | ` emailSent`        | `boolean`   | Indicates if an email was sent                 | `false`                                                        |
-| ` organisationId`   | `string`    | Organisation ID related to the log             | `"659670e99090dd8017232b4d"`                                    |
+| ` organisationId`   | `string`    | Organisation ID         | `"659670e99090dd8017232b4d"`                                    |
 | ` createdBy`        | `string`    | User ID of the creator                         | `"659e450bf2d68604aef38800"`                                    |
 | ` _id`              | `string`    | Unique identifier for the enrichment           | `"66f637979a3381e96f3a9767"`                                    |
 | ` createdAt`        | `string`    | Timestamp when the log was created             | `"2024-09-27T04:41:59.598Z"`                                    |
 | ` updatedAt`        | `string`    | Timestamp when the log was last updated        | `"2024-09-27T04:41:59.598Z"`                                    |
-| `__v`              | `integer`   | Version number of the document                 | `0`                                                            |
+
 
 
 
