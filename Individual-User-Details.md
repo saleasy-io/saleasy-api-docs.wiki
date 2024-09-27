@@ -177,20 +177,20 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 #### Data Structure in `company`:
 | Field               | Format      | Data Type | Purpose                                                         | Sample                                                                                              |
 |---------------------|-------------|-----------|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| `└about_more_company`   | HTML string | list      | Detailed description of the company in various formats           | `<ul><li>Zomato was founded in 2008 and is headquartered in Gurugram, India.</li></ul>`              |
-| `└_id `                | string      | string    | Unique identifier for the document                               | 66f0dc0f13b3269cfe544978                                                                              |
-| `└id `                 | string      | string    | Unique ID for the company                                        | zomato-care                                                                                          |
-| `└about  `             | string      | string    | General description about the company (nullable)                 | null                                                                                                 |
-| `└company_id `         | number      | integer   | Company ID in the system                                         | 93383533                                                                                             |
-| `└company_size `       | string      | string    | Number of employees in the company                               | 1001-5,000 employees                                                                                 |
-| `└country_code `       | string      | string    | Company's country code (if available)                            | ""                                                                                                   |
-| `└industries  `        | string      | string    | Primary industry the company operates in                         | Software Development                                                                                 |
+| `└ about_more_company`   | HTML string | list      | Detailed description of the company in various formats           | `<ul><li>Zomato was founded in 2008 and is headquartered in Gurugram, India.</li></ul>`              |
+| `└ _id `                | string      | string    | Unique identifier for the document                               | 66f0dc0f13b3269cfe544978                                                                              |
+| `└ id `                 | string      | string    | Unique ID for the company                                        | zomato-care                                                                                          |
+| `└ about  `             | string      | string    | General description about the company (nullable)                 | null                                                                                                 |
+| `└ company_id `         | number      | integer   | Company ID in the system                                         | 93383533                                                                                             |
+| `└ company_size `       | string      | string    | Number of employees in the company                               | 1001-5,000 employees                                                                                 |
+| `└ country_code `       | string      | string    | Company's country code (if available)                            | ""                                                                                                   |
+| `└ industries  `        | string      | string    | Primary industry the company operates in                         | Software Development                                                                                 |
 | `└ name   `             | string      | string    | Company name                                                     | Zomato Care                                                                                          |
 |`└ url `                | string      | string    | Company’s LinkedIn URL                                           | https://www.linkedin.com/company/zomato-care/                                                        |
-| `└website`             | string      | string    | Company’s website                                                | https://www.zomato.com/mobile                                                                        |
-| `└cin `                | string      | string    | Company’s Corporate Identity Number (CIN)                        | U93030DL2010PTC198141                                                                                |
-| `└screener_url`        | string      | string    | Link to the company’s financial overview                         | https://www.screener.in/company/ZOMATO/consolidated/                                                 |
-| `└cin_url`             | string      | string    | URL to the detailed CIN record of the company                    | https://www.thecompanycheck.com/company/zomato private limited/U93030DL2010PTC198141                 |
+| `└ website`             | string      | string    | Company’s website                                                | https://www.zomato.com/mobile                                                                        |
+| `└ cin `                | string      | string    | Company’s Corporate Identity Number (CIN)                        | U93030DL2010PTC198141                                                                                |
+| `└ screener_url`        | string      | string    | Link to the company’s financial overview                         | https://www.screener.in/company/ZOMATO/consolidated/                                                 |
+| `└ cin_url`             | string      | string    | URL to the detailed CIN record of the company                    | https://www.thecompanycheck.com/company/zomato private limited/U93030DL2010PTC198141                 |
 
 #### Data Structure in `education`:
 
