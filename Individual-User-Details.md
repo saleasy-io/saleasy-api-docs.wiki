@@ -164,6 +164,17 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `└ education`          | `html string` | Educational background                       | `"Indian Institute of Technology, Delhi (2000 - 2005)"`         |
 | `└ experience`         | `object`      | Overview of work experience                  | `{...}` (see below for detailed structure)                      |
 
+#### Data Structure in `education`:
+
+| **Field**            | **Type**    | **Purpose**                                 | **Sample**                                                      |
+|----------------------|-------------|---------------------------------------------|-----------------------------------------------------------------|
+| `└ degree`           | `string`    | Name of the degree obtained                 | `null`                                                          |
+| `└ end_year`         | `integer`   | Year the education ended                    | `2005`                                                          |
+| `└ start_year`       | `integer`   | Year the education started                  | `2000`                                                          |
+| `└ title`            | `string`    | Name of the institution                     | `"Indian Institute of Technology, Delhi"`                        |
+| `└ url`              | `string`    | Institution's LinkedIn profile URL          | `"https://www.linkedin.com/company/157264/"`                     |
+| `└ meta`             | `string`    | Meta information                            | `"2000 - 2005"`                                                 |
+
 #### Data Structure in `experience`:
 
 | **Field**            | **Type**      | **Purpose**                                 | **Sample**                                                      |
