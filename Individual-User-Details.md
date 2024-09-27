@@ -1,9 +1,9 @@
-POST https://api-staging.saleasy.io/api/v1/apilogin
+GET {{base_url}}/api/v1/eapi/profile/uid
 
 # Input 
  `{`
-    `"apikey":"xxxxxxxxxxxxx",`
-    `"apisecret":"xxxxxxxxxxxxxxx"`
+    `{{base_url}}/api/v1/eapi/profile/uid`
+    `uid retrieved from enrichment `
 `}`
 # Output 
 {
