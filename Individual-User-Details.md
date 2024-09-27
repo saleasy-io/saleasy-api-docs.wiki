@@ -2,30 +2,177 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 
 # Input 
  `{`
-    `{{base_url}}/api/v1/eapi/profile/uid`
-    `uid retrieved from enrichment `
+    `{{base_url}}/api/v1/eapi/profile/uid`<br>
+    `uid retrieved from "enrichment summary" response `
 `}`
 # Output 
-{
-`"message": "Logged in successfully",`
-    `"data": {`
-        `"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY1OWU0NTBiZjJkNjg2MDRhZWYzODgwMCIsIm5hbWUiOiJSaXNoaSBLdW1hciIsInJvbGVTbHVnIjoic3VwZXJhZG1pbiIsIm9yZ2FuaXNhdGlvbklkIjoiNjU5NjcwZTk5MDkwZGQ4MDE3MjMyYjRkIiwidHlwZSI6ImFwaSIsImlhdCI6MTcyNzMyNTAyMzUzMiwiZXhwIjoxNzI3MzI1MTA5OTMyfQ.UJhJs9gVrSF6FThvCdMkyEZQp3hij72EVWL_0uXxPkw",`
-        `"email": "rishi@saleasy.io",`
-        `"name": "Rishi Kumar",`
-        `"image": "https://lh3.googleusercontent.com/a/ACg8ocKHDAVu6WWlmcGmQaYE18NAuF_T1HFnhMrMEN1Y996v=s96-c",`
-        `"roleSlug": "superadmin",`
-        `"logo": "https://static.wixstatic.com/ficons/7dee08_2b93d2adbb31425596a7264d2522eb8b%7Emv2.ico",`
-        `"id": "659e450bf2d68604aef38800"`
-    `}`
-`}`
+`{`<br>
+    `"message": "User details fetched successfully",`<br>
+    `"data":` `{`<br>
+       ` "people":` `{`<br>
+            `"source_urls":` `[`<br>
+                `"https://www.thecompanycheck.com/people-profile/deepinder-goyal/02613583",`<br>
+               ` "https://www.thecompanycheck.com/company/zomato private limited/U93030DL2010PTC198141",`<br>
+               ` "https://www.zomato.com/mobile",`<br>
+               ` "https://www.linkedin.com/company/zomato-care/",`<br>
+              `  "https://www.instagram.com/p/C9Ury1ByZlm/",`<br>
+               ` "https://www.instagram.com/p/C-KvDsaymRI/",`<br>
+                `"https://www.instagram.com/p/C_AA9qGSc_-/",`<br>
+              `  "https://www.instagram.com/p/C9PESK2ybrm/",`<br>
+               ` "https://x.com/deepigoyal/status/1829059304135004486",`<br>
+               ` "https://www.instagram.com/p/C9miMC5SudH/",`<br>
+               ` "https://www.instagram.com/p/C-H94sZoClf/",`<br>
+                `"https://x.com/deepigoyal/status/1828328672530465081",`<br>
+               ` "https://www.instagram.com/p/C-FVkmhS-sI/",`<br>
+            `],`<br>
+            `"_id": "65fbc921594e900b1cfa1fb6",`<br>
+           ` "about": null,`<br>
+           ` "about_more": [`<br>
+                `"<ul>\n    <li>Deepinder Goyal is the Founder, Managing Director, and CEO of Zomato, an Indian multinational restaurant aggregator and food delivery company founded in 2008.</li>\n    <li>He has an active Instagram presence with 252K followers and regularly posts about Zomato and related activities.</li>\n    <li>Deepinder Goyal has a significant LinkedIn presence with over 500 connections, where he shares updates about Zomato and career opportunities.</li>\n    <li>He is based in Gurgaon, Haryana, India, and is a director with multiple companies, including Zomato Limited.</li>\n    <li>He has been featured in various public discussions, such as the show Shark Tank India, where he discusses entrepreneurship and innovation.</li>\n    <li>Deepinder Goyal has a finance background and has engaged in significant financial activities with Zomato, including discussions regarding the company's IPO.</li>\n</ul>",`<br>
+               ` "<strong>Current appointment </strong> \n <table style=\"border-collapse: collapse; width: 100%;\">\n    <tr>\n        <th style=\"border: 1px solid black; padding: 8px;\">Company Name</th>\n        <th style=\"border: 1px solid black; padding: 8px;\">Designation</th>\n        <th style=\"border: 1px solid black; padding: 8px;\">Appointment Date</th>\n    </tr>\n    <tr>\n        <td style=\"border: 1px solid black; padding: 8px;\">First Lap Llp</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">Designated Partner</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">07 Jun 2021</td>\n    </tr>\n    <tr>\n        <td style=\"border: 1px solid black; padding: 8px;\">Zomato Limited</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">Managing Director</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">24 Mar 2021</td>\n    </tr>\n    <tr>\n        <td style=\"border: 1px solid black; padding: 8px;\">Upslope Advisors Private Limited</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">Director</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">07 Apr 2024</td>\n    </tr>\n</table>",`<br>
+           ` ],`<br>
+          `  "avatar": "https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2",`<br>
+           ` "l_education":` `[`<br>
+               ` {`<br>
+                    `"company_url": null,`<br>
+                   ` "company_image": "https://media.licdn.com/dms/image/D4D0BAQHQ5bnnnSexWg/company-logo_100_100/0/1710919737785/iitdelhi_logo?e=1723075200&v=beta&t=kqGUCl29NmPdFY4h2CmUVqw-i3ASGV7DJentf1p0008",`<br>
+                    `"top_experience": "Indian Institute of Technology, Delhi",`<br>
+                    `"details":` `[`<br>
+                       ` "2000 - 2005"`<br>
+                  `  ],`<br>
+                   ` "more_details": []`<br>
+                `}`<br>
+          `  ],`<br>
+            `"l_experience":` `[`<br>
+               ` {`<br>
+                    `"company_url": "https://www.linkedin.com/company/422813/",`<br>
+                    `"company_image": "https://media.licdn.com/dms/image/D4D0BAQGmF6yqRQAgCw/company-logo_100_100/0/1700453963264/zomato_logo?e=1723075200&v=beta&t=PqrCKAzSxjn-8XI_JIpCgl2PpF-nm1l6kYLAsdi4fvI",`<br>
+                   ` "top_experience": "Founder & CEO",`<br>
+                   ` "details":` `[`<br>
+                      `  "Zomato",`<br>
+                        `"Jul 2008 - Present · 15 yrs 11 mos",`<br>
+                       ` "New Delhi"`<br>
+                   ` ],`<br>
+                   ` "more_details": []`<br>
+               ` },`<br>
+ `"l_position": "Building Zomato",`<br>
+           ` "name": "Deepinder Goyal",`<br>
+            `"position": "Building Zomato",`<br>
+           ` "url": "https://www.linkedin.com/in/deepigoyal/",`<br>
+            `"user_activity":` `[`<br>
+               ` "<ul>\n    <li>Deepinder Goyal shared his experiences building Zomato in the latest episode of \"Breaking Bread\" with @ankitnagori27. <a href=\"https://www.instagram.com/p/DAD21fqyuiV/\" target=\"_blank\">[Link]</a></li>\n    <li>Announced the delivery of food directly to train coaches at over 100 railway stations through a partnership with @IRCTCofficial. <a href=\"https://x.com/deepigoyal/status/1834519300964507915\" target=\"_blank\">[Link]</a></li>\n    <li>Promoted the Zomato Feeding India Concert featuring Dua Lipa, which sold out in less than 24 hours, expressing gratitude for the support. <a href=\"https://x.com/deepigoyal/status/1829399327715836175\" target=\"_blank\">[Link]</a></li>\n    <li>Shared a Q1FY25 report update and encouraged feedback from stakeholders. <a href=\"https://www.instagram.com/p/C-H94sZoClf/\" target=\"_blank\">[Link]</a></li>\n    <li>Participated in a conversation with Nikitha Umesh about brand building in a \"Reverse Breaking Bread\" episode. <a href=\"https://www.instagram.com/p/C-KvDsaymRI/\" target=\"_blank\">[Link]</a></li>\n    <li>Expressed excitement for the launch of Zomato for Enterprise (ZFE), aimed at assisting companies in managing food expenses. <a href=\"https://x.com/deepigoyal/status/1828702209707508010\" target=\"_blank\">[Link]</a></li>\n</ul>"`<br>
+           ` ],`<br>
+           ` "current_company:company_id": "zomato",`<br>
+            `"city": "India",`<br>
+          `  "country_code": "IN",`<br>
+            `"education":` `[`<br>
+               ` {`<br>
+                    `"degree": null,`<br>
+                   ` "end_year": 2005,`<br>
+                   ` "start_year": 2000,`<br>
+                    `"title": "Indian Institute of Technology, Delhi",`<br>
+                   ` "url": "https://www.linkedin.com/company/157264/",`<br>
+                    `"meta": "2000 - 2005"`<br>
+               ` }`<br>
+          `  ],`<br>
+          `  "experience":` `[`<br>
+             `   {`<br>
+                   ` "description": "New Delhi | None",`<br>
+                    `"duration": "Jul 2008",`<br>
+                   ` "end_date": "",`<br>
+                   ` "start_date": "Jul 2008",`<br>
+                   ` "subtitle": "Zomato",`<br>
+                    `"subtitleURL": "https://www.linkedin.com/company/zomato",`<br>
+                   ` "title": "Founder & CEO"`<br>
+              `  },`<br>
+`"web_contents":` `[`<br>
+                `{`<br>
+                   ` "title": "2024-09-20 | Deepinder Goyal's Zomato gets fresh Rs 177000000 notice due to...",`<br>
+                   ` "snippet": "Deepinder Goyal's Online food delivery aggregator Zomato has received a fresh GST demand order along with interest and penalty amounting to...",`<br>
+                    `"link": "https://www.dnaindia.com/business/report-deepinder-goyal-s-zomato-gets-fresh-rs-177000000-crore-notice-due-to-non-payment-of-gst-from-bengal-3108303",`<br>
+                   ` "date": "2024-09-20T01:26:00.000Z"`<br>
+            `    },`<br>
+              `  {`<br>
+                   ` "title": "2024-09-11 | Zomato CEO Deepinder Goyal is Gurgaon’s second richest person, first is…",`<br>
+                   ` "snippet": "SOCIAL News: Deepinder Goyal, CEO of Zomato, is the second richest person in Gurgaon with a net worth of Rs 9300 crore.",`<br>
+                   ` "link": "https://timesofindia.indiatimes.com/technology/social/zomato-ceo-deepinder-goyal-is-gurgaons-second-richest-person-first-is/articleshow/113199809.cms",`<br>
+                    `"date": "2024-09-11T07:00:00.000Z"`<br>
+               ` },`<br>
+  ` "news_summary":` `[`<br>
+               ` "linkedin url : <a href=\"https://in.linkedin.com/in/deepigoyal\" target=\"_blank\">https://in.linkedin.com/in/deepigoyal</a>",`<br>
+               ` "instagram url : <a href=\"https://www.instagram.com/deepigoyal/\" target=\"_blank\">https://www.instagram.com/deepigoyal/</a>",`<br>
+               ` "twitter or X url : <a href=\"https://twitter.com/deepigoyal\" target=\"_blank\">https://twitter.com/deepigoyal</a>",`<br>
+               ` "Note: To learn more about skills and hobbies, please delve into the Skills and Interests section on the provided LinkedIn profile.\n",`<br>
+                `"<ul>\n<li>Engaging with Social Entrepreneurship: Deepinder Goyal actively participates in initiatives such as Zomato Feeding India, which focuses on eradicating malnutrition and hunger in India. He is involved in organizing concerts to support these causes, showcasing his commitment to social issues.</li>\n<li>Podcast Hosting: Goyal hosts the podcast \"Breaking Bread,\" where he interviews other entrepreneurs and shares insights about building brands and organizations, indicating a passion for learning and discussing business strategies.</li>\n<li>Food Delivery Innovations: As the founder of Zomato, Goyal is involved in integrating food delivery technology, such as delivering meals directly to train coaches. This reflects his interest in enhancing customer experience and logistical efficiency in food services.</li>\n<li>Networking within the Food Industry: He actively collaborates with various food entrepreneurs, discussing their journeys and promoting partnerships, which demonstrates his commitment to fostering connections within the culinary community.</li>\n<li>Promoting Live Events: Goyal is involved in organizing and promoting live concerts, such as the Zomato Feeding India Concert featuring Dua Lipa. This shows his interest in music and live entertainment as a means to raise funds for charitable causes.</li>\n<li>Sharing Insights on Business Management: Through his social media activity, Goyal shares insights on innovative business solutions such as Zomato for Enterprise (ZFE), demonstrating a keen interest in corporate food expense management and evolving business practices.</li>\n</ul>"`<br>
+          `  ],`<br>
+           ` "din": "02613583",`<br>
+           ` "din_url": "https://www.thecompanycheck.com/people-profile/deepinder-goyal/02613583",`<br>
+           ` "din_status": "success",`<br>
+           ` "networth": "",`<br>
+           ` "networth_source": "",`<br>
+           ` "phone": "+919958050291",`<br>
+           ` "email": "deepinder@zomato.com",`<br>
+           ` "age": "41",`<br>
+           ` "address": "B-1/11, DLF PHASE 1 SIKANDERPUR GHOSHI (68) GURGAON HR 122002 India ",`<br>
+            `"approx_valid": false,`<br>
+            `"ai_enrichment": true`<br>
+     `   },`<br>
+      `  "company":` `{`<br>
+           ` "about_more_company":` `[`<br>
+                `"<ul>\n    <li>Zomato was founded in 2008 and is headquartered in Gurugram, India.</li>\n    <li>Zomato operates as a public company and was listed on July 23, 2021.</li>\n    <li>The company's primary sector is Food Tech, facilitating food discovery, ordering, and delivery through its platform and mobile app.</li>\n    <li>Zomato has raised a total of $1.69 billion across 18 funding rounds, with its latest funding occurring on February 4, 2021.</li>\n    <li>The current CEO of Zomato is Deepinder Goyal, and the company employs approximately 5,760 people as of July 24.</li>\n    <li>Zomato's board comprises 8 members, including both executive and independent members.</li>\n    <li>The annual revenue for Zomato is reported to be $1.57 billion as of March 31, 2024.</li>\n    <li>Main competitors include Swiggy, Deliveroo, and EatSure.</li>\n    <li>Zomato has multiple legal entities associated with it: ZOMATO LOCAL SERVICES PRIVATE LIMITED, ZOMATO ENTERTAINMENT PRIVATE LIMITED, among others.</li>\n</ul>",`<br>
+               ` "<ul>\n    <li>Zomato Limited is a Public Limited Indian Non-Government Company, incorporated on 18 January 2010.</li>\n    <li>Its registered office is located in South Delhi, India.</li>\n    <li>The company is listed on the Bombay Stock Exchange (BSE) under the ticker symbol 543320.</li>\n    <li>Previously known as Zomato Media Private Limited, it operates in the Internet Industry.</li>\n    <li>The company has an authorized capital of Rs 1,448.63 crore and a paid-up capital of Rs 883.05 crore.</li>\n    <li>As of 31 March 2023, Zomato Limited has filed its Annual Returns and Financial Statements.</li>\n    <li>Current active open charges total ₹3.10 crore, with closed loans amounting to ₹190.95 crore.</li>\n    <li>Key Managerial Personnel include Akshant Goyal (CFO), Deepinder Goyal (CEO), and Sandhya Sethia (Company Secretary).</li>\n    <li>Directors of the company include Sanjeev Bikhchandani, Deepinder Goyal, Sutapa Banerjee, and four other members.</li>\n</ul>",`<br>
+                `"<table style=\"border-collapse: collapse; width: 100%;\">\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">CIN/LLPIN/FCRN</td>\n        <td style=\"border: 1px solid black;\">L93030DL2010PLC198141</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Company No.</td>\n        <td style=\"border: 1px solid black;\">198141</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Stock Symbol</td>\n        <td style=\"border: 1px solid black;\">BSE : <a>543320</a></td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Company Classification</td>\n        <td style=\"border: 1px solid black;\">Public Limited Indian Non-Government Company</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Incorporation Date</td>\n        <td style=\"border: 1px solid black;\">18 Jan 2010</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Date of AGM</td>\n        <td style=\"border: 1px solid black;\">30 Aug 2023</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Date of Balance Sheet</td>\n        <td style=\"border: 1px solid black;\">31 Mar 2023</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">Listing Status</td>\n        <td style=\"border: 1px solid black;\">Listed</td>\n    </tr>\n    <tr style=\"border: 1px solid black;\">\n        <td style=\"border: 1px solid black;\">ROC Code</td>\n        <td style=\"border: 1px solid black;\">Roc Delhi</td>\n    </tr>\n</table>",`<br>
+           ` ],`<br>
+          `  "_id": "66f0dc0f13b3269cfe544978",`<br>
+           ` "id": "zomato-care",`<br>
+           ` "about": null,`<br>
+           ` "company_id": 93383533,`<br>
+          `  "company_size": "1001-5,000 employees",`<br>
+           ` "country_code": "",`<br>
+           ` "industries": "Software Development",`<br>
+           ` "name": "Zomato Care",`<br>
+          `  "url": "https://www.linkedin.com/company/zomato-care/",`<br>
+          `  "website": "https://www.zomato.com/mobile",`<br>
+          `  "cin": "U93030DL2010PTC198141",`<br>
+           ` "screener_url": "https://www.screener.in/company/ZOMATO/consolidated/",`<br>
+           ` "cin_url": "https://www.thecompanycheck.com/company/zomato private limited/U93030DL2010PTC198141"`<br>
+       ` }`<br>
+  `  }`<br>
+`}`<br>
 
 # Definition 
 
 
-Parameter | Description | Example
--- | -- | --
-first_name (optional) | The person's first name | Tim
-last_name (optional) | The person's last name | Zheng
+| **Field**                | **Type**      | **Purpose**                                    | **Sample**                                                      |
+|--------------------------|---------------|------------------------------------------------|-----------------------------------------------------------------|
+| `message`                | `string`      | Response message indicating success            | `"Profile retrieved successfully."`                             |
+| `data`                   | `object`      | Contains profile details                        | `{...}` (see below for detailed structure)                      |
+#### Data Structure in `data`:
+
+| **Field**              | **Type**      | **Purpose**                                  | **Sample**                                                      |
+|------------------------|---------------|----------------------------------------------|-----------------------------------------------------------------|
+| `└ name`               | `string`      | Name of the individual                       | `"Deepinder Goyal"`                                             |
+| `└ position`           | `string`      | Current position of the individual           | `"Building Zomato"`                                             |
+| `└ current_company`     | `string`      | Name of the current company                  | `"Zomato Limited"`                                              |
+| `└ linkedin`           | `string`      | LinkedIn profile URL                         | `"https://www.linkedin.com/in/deepigoyal/"`                     |
+| `└ twitter`            | `string`      | Twitter profile URL                          | `"https://x.com/deepigoyal"`                                    |
+| `└ instagram`          | `string`      | Instagram profile URL                        | `"https://www.instagram.com/deepigoyal/"`                       |
+| `└ email`              | `string`      | Email address of the individual              | `"deepinder@zomato.com"`                                        |
+| `└ phone`              | `string`      | Phone number of the individual               | `"+919958050291"`                                               |
+| `└ age`                | `string`      | Age of the individual                        | `"41"`                                                          |
+| `└ location`           | `string`      | Current location of the individual           | `"Gurgaon, Haryana, India"`                                     |
+| `└ education`          | `html string` | Educational background                       | `"Indian Institute of Technology, Delhi (2000 - 2005)"`         |
+| `└ experience`         | `object`      | Overview of work experience                  | `{...}` (see below for detailed structure)                      |
+
+#### Data Structure in `experience`:
+
+| **Field**            | **Type**      | **Purpose**                                 | **Sample**                                                      |
+|----------------------|---------------|---------------------------------------------|-----------------------------------------------------------------|
+| `└ company`          | `string`      | Company name                                | `"Zomato"`                                                      |
+| `└ position`         | `string`      | Position held                               | `"Founder & CEO"`                                               |
+| `└ start_date`      | `string`      | Start date of the position                  | `"Jul 2008"`                                                    |
+| `└ location`         | `string`      | Location of the company                     | `"New Delhi"`                                                   |
+| `└ company_link`     | `string`      | Link to the company profile                 | `"https://www.linkedin.com/company/zomato"`                     |
 
 
 
