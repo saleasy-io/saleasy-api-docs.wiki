@@ -5,55 +5,55 @@ POST {{base_url}}/api/v1/eapi/enrichment
     `"data":[["Deepinder Goyal","Zomato"]]`
 `}`
 # Output 
-`{`
-    `"message":` `"Enrichment created successfully",`
-    `"data":` `{`
-        `"log_id": "bdd9c5ad-24d5-4a82-88a1-dfe0778ce12d",`
-        `"name": "upload-yn3ff",`
-        `"ai_enrichment": true,`
-        `"ai_started": false,`
-        `"log_type": "enrichment_data",`
-        `"log_subtype": "ai",`
-        `"log_source": "api",`
-        `"log_content": `[`
-            `[`
-                `"_id",`
-                `"first_name",`
-                `"last_name",`
-                `"email",`
-                `"phone",`
-                `"linkedin_url",`
-               `"company_name",`
-                `"designation",`
-                `"skill",`
-                `"location"`
-            `],`
-            `[`
-                "yn3ff",`
-                `"Deepinder Goyal",`
-                `"",`
-                `"",`
-                `"",`
-                `"",`
-                `"Zomato",`
-                `"",`
-                `"",`
-                `""`
-            `]`
-        `],`
-        `"log_content_count": 1,`
-        `"log_content_fcount": 0,`
-        `"p_content": [],`
-        `"stage": 0,`
-        `"emailSent": false,`
-        `"organisationId": "659670e99090dd8017232b4d",`
-        `"createdBy": "659e450bf2d68604aef38800",`
-        `"_id": "66f637979a3381e96f3a9767",`
-        `"createdAt": "2024-09-27T04:41:59.598Z",`
-        `"updatedAt": "2024-09-27T04:41:59.598Z",`
-        `"__v": 0`
-    `}`
-`}`
+`{`<br>
+    `"message":` `"Enrichment created successfully",`<br>
+    `"data":` `{`<br>
+        `"log_id": "bdd9c5ad-24d5-4a82-88a1-dfe0778ce12d",`<br>
+        `"name": "upload-yn3ff",`<br>
+        `"ai_enrichment": true,`<br>
+        `"ai_started": false,`<br>
+        `"log_type": "enrichment_data",`<br>
+        `"log_subtype": "ai",`<br>
+        `"log_source": "api",`<br>
+        `"log_content": `[`<br>
+            `[`<br>
+                `"_id",`<br>
+                `"first_name",`<br>
+                `"last_name",`<br>
+                `"email",`<br>
+                `"phone",`<br>
+                `"linkedin_url",`<br>
+               `"company_name",`<br>
+                `"designation",`<br>
+                `"skill",`<br>
+                `"location"`<br>
+            `],`<br>
+            `[`<br>
+                "yn3ff",`<br>
+                `"Deepinder Goyal",`<br>
+                `"",`<br>
+                `"",`<br>
+                `"",`<br>
+                `"",`<br>
+                `"Zomato",`<br>
+                `"",`<br>
+                `"",`<br>
+                `""`<br>
+            `]`<br>
+        `],`<br>
+        `"log_content_count": 1,`<br>
+        `"log_content_fcount": 0,`<br>
+        `"p_content": [],`<br>
+        `"stage": 0,`<br>
+        `"emailSent": false,`<br>
+        `"organisationId": "659670e99090dd8017232b4d",`<br>
+        `"createdBy": "659e450bf2d68604aef38800",`<br>
+        `"_id": "66f637979a3381e96f3a9767",`<br>
+        `"createdAt": "2024-09-27T04:41:59.598Z",`<br>
+        `"updatedAt": "2024-09-27T04:41:59.598Z",`<br>
+        `"__v": 0`<br>
+    `}`<br>
+`}`<br>
 
 # Definition 
 
