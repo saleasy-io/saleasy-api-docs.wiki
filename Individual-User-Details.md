@@ -32,30 +32,6 @@ GET {{base_url}}/api/v1/eapi/profile/uid
                ` "<strong>Current appointment </strong> \n <table style=\"border-collapse: collapse; width: 100%;\">\n    <tr>\n        <th style=\"border: 1px solid black; padding: 8px;\">Company Name</th>\n        <th style=\"border: 1px solid black; padding: 8px;\">Designation</th>\n        <th style=\"border: 1px solid black; padding: 8px;\">Appointment Date</th>\n    </tr>\n    <tr>\n        <td style=\"border: 1px solid black; padding: 8px;\">First Lap Llp</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">Designated Partner</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">07 Jun 2021</td>\n    </tr>\n    <tr>\n        <td style=\"border: 1px solid black; padding: 8px;\">Zomato Limited</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">Managing Director</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">24 Mar 2021</td>\n    </tr>\n    <tr>\n        <td style=\"border: 1px solid black; padding: 8px;\">Upslope Advisors Private Limited</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">Director</td>\n        <td style=\"border: 1px solid black; padding: 8px;\">07 Apr 2024</td>\n    </tr>\n</table>",`<br>
            ` ],`<br>
           `  "avatar": "https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2",`<br>
-           ` "l_education":` `[`<br>
-               ` {`<br>
-                    `"company_url": null,`<br>
-                   ` "company_image": "https://media.licdn.com/dms/image/D4D0BAQHQ5bnnnSexWg/company-logo_100_100/0/1710919737785/iitdelhi_logo?e=1723075200&v=beta&t=kqGUCl29NmPdFY4h2CmUVqw-i3ASGV7DJentf1p0008",`<br>
-                    `"top_experience": "Indian Institute of Technology, Delhi",`<br>
-                    `"details":` `[`<br>
-                       ` "2000 - 2005"`<br>
-                  `  ],`<br>
-                   ` "more_details": []`<br>
-                `}`<br>
-          `  ],`<br>
-            `"l_experience":` `[`<br>
-               ` {`<br>
-                    `"company_url": "https://www.linkedin.com/company/422813/",`<br>
-                    `"company_image": "https://media.licdn.com/dms/image/D4D0BAQGmF6yqRQAgCw/company-logo_100_100/0/1700453963264/zomato_logo?e=1723075200&v=beta&t=PqrCKAzSxjn-8XI_JIpCgl2PpF-nm1l6kYLAsdi4fvI",`<br>
-                   ` "top_experience": "Founder & CEO",`<br>
-                   ` "details":` `[`<br>
-                      `  "Zomato",`<br>
-                        `"Jul 2008 - Present · 15 yrs 11 mos",`<br>
-                       ` "New Delhi"`<br>
-                   ` ],`<br>
-                   ` "more_details": []`<br>
-               ` },`<br>
- `"l_position": "Building Zomato",`<br>
            ` "name": "Deepinder Goyal",`<br>
             `"position": "Building Zomato",`<br>
            ` "url": "https://www.linkedin.com/in/deepigoyal/",`<br>
@@ -105,15 +81,15 @@ GET {{base_url}}/api/v1/eapi/profile/uid
                ` "Note: To learn more about skills and hobbies, please delve into the Skills and Interests section on the provided LinkedIn profile.\n",`<br>
                 `"<ul>\n<li>Engaging with Social Entrepreneurship: Deepinder Goyal actively participates in initiatives such as Zomato Feeding India, which focuses on eradicating malnutrition and hunger in India. He is involved in organizing concerts to support these causes, showcasing his commitment to social issues.</li>\n<li>Podcast Hosting: Goyal hosts the podcast \"Breaking Bread,\" where he interviews other entrepreneurs and shares insights about building brands and organizations, indicating a passion for learning and discussing business strategies.</li>\n<li>Food Delivery Innovations: As the founder of Zomato, Goyal is involved in integrating food delivery technology, such as delivering meals directly to train coaches. This reflects his interest in enhancing customer experience and logistical efficiency in food services.</li>\n<li>Networking within the Food Industry: He actively collaborates with various food entrepreneurs, discussing their journeys and promoting partnerships, which demonstrates his commitment to fostering connections within the culinary community.</li>\n<li>Promoting Live Events: Goyal is involved in organizing and promoting live concerts, such as the Zomato Feeding India Concert featuring Dua Lipa. This shows his interest in music and live entertainment as a means to raise funds for charitable causes.</li>\n<li>Sharing Insights on Business Management: Through his social media activity, Goyal shares insights on innovative business solutions such as Zomato for Enterprise (ZFE), demonstrating a keen interest in corporate food expense management and evolving business practices.</li>\n</ul>"`<br>
           `  ],`<br>
-           ` "din": "02613583",`<br>
-           ` "din_url": "https://www.thecompanycheck.com/people-profile/deepinder-goyal/02613583",`<br>
+           ` "din": xxxxx,`<br>
+           ` "din_url": "https://www.thecompanycheck.com/people-profile/deepinder-goyal/xxxxx",`<br>
            ` "din_status": "success",`<br>
            ` "networth": "",`<br>
            ` "networth_source": "",`<br>
-           ` "phone": "+919958050291",`<br>
-           ` "email": "deepinder@zomato.com",`<br>
-           ` "age": "41",`<br>
-           ` "address": "B-1/11, DLF PHASE 1 SIKANDERPUR GHOSHI (68) GURGAON HR 122002 India ",`<br>
+           ` "phone": xxxx,`<br>
+           ` "email": xxxx,`<br>
+           ` "age": xxxx,`<br>
+           ` "address": xxxxxxx,`<br>
             `"approx_valid": false,`<br>
             `"ai_enrichment": true`<br>
      `   },`<br>
@@ -163,8 +139,6 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `about_more`             | `list`       | Detailed information about the user             | `["<ul>...</ul>", "<strong>Current appointment</strong> ..."]`    |
 | `avatar`                 | `string`     | URL to the user's avatar image                  | `"https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2"` |
 | `l_education`            | `list`       | List of educational background                  | `[{...}]` (see below for detailed structure)                     |
-| `l_experience`           | `list`       | List of professional experience                 | `[{...}]` (see below for detailed structure)                     |
-| `l_position`             | `string`     | Current position the user holds                 | `"Building Zomato"`                                              |
 | `name`                   | `string`     | Full name of the user                           | `"Deepinder Goyal"`                                              |
 | `position`               | `string`     | User's current role                             | `"Building Zomato"`                                              |
 | `url`                    | `string`     | LinkedIn profile URL                            | `"https://www.linkedin.com/in/deepigoyal/"`                      |
@@ -173,6 +147,19 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `city`                   | `string`     | City where the user resides                     | `"India"`                                                        |
 | `country_code`           | `string`     | User's country code                             | `"IN"`                                                           |
 | `education`              | `list`       | User's educational background                   | `[{...}]` (see below for detailed structure)                     |
+| Field             | Data Type   | Purpose                                                       | Sample                                                                                             |
+|-------------------|-------------|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| din               | string      | Director Identification Number (DIN)                           | xxxxxx                                                                                          |
+| din_url           | string      | URL to the DIN profile                                         | https://www.thecompanycheck.com/people-profile/deepinder-goyal/xxxxx                             |
+| din_status        | string      | Status of the DIN profile retrieval                            | success                                                                                             |
+| networth          | string      | Net worth of the individual (nullable)                         | ""                                                                                                  |
+| networth_source   | string      | Source of the net worth information (nullable)                 | ""                                                                                                  |
+| phone             | string      | Contact phone number                                           | xxxx                                                                                      |
+| email             | string      | Contact email address                                          | xxxx                                                                                |
+| age               | string      | Age of the individual                                          | xxxx                                                                                                  |
+| address           | HTML string | Address of the individual                                      | xxxxx                                |
+| approx_valid      | string     | Boolean indicating if the information is approximately valid   | false                                                                                               |
+| ai_enrichment     | string    | Boolean indicating if AI enrichment has been applied           | true                                                                                                |
 | experience           | list   | List of work experiences.                                                                                                                                                                                                                                                                                                                                          |
 #### Data Structure in `company`:
 | Field               | Format      | Data Type | Purpose                                                         | Sample                                                                                              |
