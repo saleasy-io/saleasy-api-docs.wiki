@@ -22,8 +22,8 @@ POST https://api-staging.saleasy.io/api/v1/apilogin
 # Definition 
 
 
-Parameter | Description | Example
--- | -- | --
+Parameter | Description | Example | data type
+-- | -- | -- | --
 first_name (optional) | The person's first name | Tim
 last_name (optional) | The person's last name | Zheng
 
