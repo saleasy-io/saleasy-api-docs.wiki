@@ -138,7 +138,6 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `about`                  | `string`     | Brief information about the user                | `null`                                                          |
 | `about_more`             | `list`       | Detailed information about the user             | `["<ul>...</ul>", "<strong>Current appointment</strong> ..."]`    |
 | `avatar`                 | `string`     | URL to the user's avatar image                  | `"https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2"` |
-| `l_education`            | `list`       | List of educational background                  | `[{...}]` (see below for detailed structure)                     |
 | `name`                   | `string`     | Full name of the user                           | `"Deepinder Goyal"`                                              |
 | `position`               | `string`     | User's current role                             | `"Building Zomato"`                                              |
 | `url`                    | `string`     | LinkedIn profile URL                            | `"https://www.linkedin.com/in/deepigoyal/"`                      |
@@ -147,8 +146,6 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `city`                   | `string`     | City where the user resides                     | `"India"`                                                        |
 | `country_code`           | `string`     | User's country code                             | `"IN"`                                                           |
 | `education`              | `list`       | User's educational background                   | `[{...}]` (see below for detailed structure)                     |
-| Field             | Data Type   | Purpose                                                       | Sample                                                                                             |
-|-------------------|-------------|---------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
 | din               | string      | Director Identification Number (DIN)                           | xxxxxx                                                                                          |
 | din_url           | string      | URL to the DIN profile                                         | https://www.thecompanycheck.com/people-profile/deepinder-goyal/xxxxx                             |
 | din_status        | string      | Status of the DIN profile retrieval                            | success                                                                                             |
