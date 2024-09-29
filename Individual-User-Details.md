@@ -136,12 +136,13 @@ GET {{base_url}}/api/v1/eapi/profile/uid
 | `source_urls`            | `list`       | List of URLs where user information is sourced  | `["https://www.thecompanycheck.com/people-profile/deepinder-goyal/02613583", ...]` |
 | `_id`                    | `string`     | Unique identifier for the user                  | `"65fbc921594e900b1cfa1fb6"`                                     |
 | `about`                  | `string`     | Brief information about the user                | `null`                                                          |
-| `about_more`             | `list`       | Detailed information about the user             | `["<ul>...</ul>", "<strong>Current appointment</strong> ..."]`    |
+| `about_more`             | `list`       | Detailed information about the user in html format           | `["<ul>...</ul>", "<strong>Current appointment</strong> ..."]`    |
 | `avatar`                 | `string`     | URL to the user's avatar image                  | `"https://static.licdn.com/aero-v1/sc/h/9c8pery4andzj6ohjkjp54ma2"` |
 | `name`                   | `string`     | Full name of the user                           | `"Deepinder Goyal"`                                              |
 | `position`               | `string`     | User's current role                             | `"Building Zomato"`                                              |
 | `url`                    | `string`     | LinkedIn profile URL                            | `"https://www.linkedin.com/in/deepigoyal/"`                      |
-| `user_activity`          | `list`       | Recent activities of the user                   | `["<ul>...</ul>"]`                                               |
+| `user_activity`          | `list`       | Summary of User Social Media Activity html format                   | `["<ul>...</ul>"]`                                               |
+| `web_contents`          | `list`       | Summary of Recent News html format                   | `["<ul>...</ul>"]`                                               |
 | `current_company:company_id` | `string`  | ID of the current company                       | `"zomato"`                                                       |
 | `city`                   | `string`     | City where the user resides                     | `"India"`                                                        |
 | `country_code`           | `string`     | User's country code                             | `"IN"`                                                           |
