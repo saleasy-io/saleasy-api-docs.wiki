@@ -1,38 +1,56 @@
-POST {{base_url}}/api/v1/apilogin
+GET {{base_url}}/api/v1/eapi/livedeals
 
 # Input 
- `{`
-    `"apikey":"xxxxxxxxxxxxx",`
-    `"apisecret":"xxxxxxxxxxxxxxx"`
-`}`
+`{{base_url}}/api/v1/eapi/livedeals`
+
 # Output 
 `{`<br>
-`"message": "Logged in successfully",`<br>
-    `"data": {`<br>
-        `"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCITAyMzUzMiwiZXhwIjoxNzI3MzI1MTA5OTMyfQ.UJhJs9gVrSF6FThvCdMkyEZQp3hij72EVWL_0uXxPkw",`<br>
-        `"email": "xxxx@xxxxx",`<br>
-        `"name": "Rishi Kumar",`<br>
-        `"image": "https://lh3.googleusercontent.com/a/ACg8ocKHDAVu6WWlT1HFnhMrMEN1Y996v=s96-c",`<br>
-        `"roleSlug": "superadmin",`<br>
-        `"logo": "https://static.wixstatic.com/ficons/7dee08_2b93d2adbb31425596a7264d2522eb8b%7Emv2.ico",`<br>
-        `"id": "659e450bf2d68604aef38800"`<br>
-    `}`<br>
-`}`<br>
+    `"message": "Trending Delas retrieved successfully.",`<br>
+    `"data":` `[`<br>
+        `{`<br>
+            `"_id": "66f637979a3381e96f3a9767",`<br>
+            `"log_id": "bdd9c5ad-24d5-4a82-88a1-dfe0778ce12d",`<br>
+            `"name": "upload-yn3ff",`<br>
+            `"log_type": "enrichment_data",`<br>
+            `"log_content_count": 1,`<br>
+            `"log_content_fcount": 0,`<br>
+            `"stage": 1,`<br>
+            `"organisationId": "659670e99090dd8017232b4d",`<br>
+            `"createdAt": "2024-09-27T04:41:59.598Z"`<br>
+        `},`<br>
+        `{`<br>
+            `"_id": "66f6373c9a3381e96f3a975f",`<br>
+            `"log_id": "581ee0ee-4e48-47be-82d4-f3b2f00c7cde",`<br>
+            `"name": "upload-2lcck",`<br>
+            `"log_type": "enrichment_data",`<br>
+            `"log_content_count": 1,`<br>
+            `"log_content_fcount": 0,`<br>
+            `"stage": 1,`<br>
+            `"organisationId": "659670e99090dd8017232b4d",`<br>
+            `"createdAt": "2024-09-27T04:40:28.507Z"`<br>
+        `},`<br>
 
 # Definition 
 
 
-| **Field**    | **Type**  | **Purpose**                                  | **Sample**                                                      |
-|--------------|-----------|----------------------------------------------|-----------------------------------------------------------------|
-| `message`    | `string`  | Response message indicating login status     | `"Logged in successfully"`                                      |
-| `data`       | `object`  | Contains user details and authentication token |                                                                 |
-| `token`    | `string`  | JWT token for authenticated API access       | `eyJhbGc6IkpXVCJ9.eyJpZCI6IjY1OWU0NTBiZj...`|
-| `email`    | `string`  | Email of the logged-in user                  | `xxxxxx@xxxxxxx`                                              |
-| `name`     | `string`  | Name of the logged-in user                   | `Rishi Kumar`                                                   |
-| `image`    | `string`  | Profile image URL of the user                | `https://lh3.googleusercontent.com/a/ACg86WWlmcGmQa...` |
-| `roleSlug` | `string`  | User role identifier                         | `superadmin`                                                    |
-| `logo`     | `string`  | Logo URL associated with the user            | `https://static.wixstatic.com/ficons/7dee08_2b93d2adbb3142...`  |
-| `id`       | `string`  | Unique identifier of the user                | `659e450bf2d68604aef38800`                                      |
+| **Field**                | **Type**    | **Purpose**                                    | **Sample**                                                      |
+|--------------------------|-------------|------------------------------------------------|-----------------------------------------------------------------|
+| `message`                | `string`    | Response message indicating success             | `"Enrichment retrieved successfully."`                          |
+| `data`                   | `list`      | Array of enrichment log entries                 | `[...]` (see below for detailed structure)                      |
+| ` _id`              | `string`    | Unique identifier for the log entry         | `"66f637979a3381e96f3a9767"`                                   |
+| ` log_id`           | `string`    | Unique identifier for the log               | `"bdd9c5ad-24d5-4a82-88a1-dfe0778ce12d"`                       |
+| ` name`             | `string`    | Name of the log                             | `"upload-yn3ff"`                                              |
+| ` log_type`         | `string`    | Type of log                                 | `"enrichment_data"`                                           |
+| ` log_content_count`| `integer`   | Number of rows in `log_content`             | `1`                                                            |
+| ` log_content_fcount`| `integer`  | Number of failed rows in `log_content`      | `0`                                                            |
+| ` p_content`        | `list`      | Additional processed content                 | `[...]` (see below for detailed structure)                      |
+| ` uid`              | `string`    | Unique identifier for the processed content | `"66f6379e9a3381e96f3a97fd"`                                   |
+| ` url`              | `string`    | LinkedIn profile URL                        | `"https://in.linkedin.com/in/deepigoyal"`                     |
+| ` name`             | `string`    | Name of the individual                      | `"deepinder goyal "`                                           |
+| `company_name`     | `string`    | Name of the associated company              | `"zomato"`                                                    |
+| ` stage`            | `integer`   | Current stage of enrichment                  | `1`                                                            |
+| ` organisationId`   | `string`    | Organisation ID related to the log          | `"659670e99090dd8017232b4d"`                                   |
+| ` createdAt`        | `string`    | Timestamp when the log was created          | `"2024-09-27T04:41:59.598Z"`                                   |
 
 
 
