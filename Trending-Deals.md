@@ -30,6 +30,23 @@ GET {{base_url}}/api/v1/eapi/livedeals
       "date": "2026-01-30T13:30:59.990000",
       "website_url": "https://www.moengage.com",
       "news_url": "https://www.moneycontrol.com/news/business/startup/moengage-receives-nclt-nod-for-reverse-merger-ahead-of-potential-ipo-13800829.html/amp",
+      "founders_promotors": {
+        "promoters": [],
+        "founders": [
+          {
+            "name": "Ravi Dodda",
+            "designation": "Co-founder and CEO",
+            "din": ""
+          },
+          {
+            "name": "Yashwanth Kumar",
+            "designation": "Founder and CTO",
+            "din": ""
+          }
+        ],
+        "ceo": "Ravi Dodda",
+        "cfo": "Narasimha Reddy"
+      },
       "active": true,
       "createdAt": "2026-01-30T16:32:52.469Z"
     },
@@ -51,6 +68,29 @@ GET {{base_url}}/api/v1/eapi/livedeals
       "date": "2026-01-30T14:30:53",
       "website_url": "https://eldecogroup.com",
       "news_url": "https://www.theweek.in/wire-updates/business/2026/01/30/eldeco-infra-associated-power-structures-6-other-firms-get-sebis-nod-to-float-ipo.html",
+      "founders_promotors": {
+        "promoters": [
+          {
+            "name": "Pankaj Bajaj",
+            "designation": "Managing Director",
+            "din": ""
+          },
+          {
+            "name": "Ranjit Khattar",
+            "designation": "",
+            "din": ""
+          }
+        ],
+        "founders": [
+          {
+            "name": "S.K. Garg",
+            "designation": "Founder",
+            "din": ""
+          }
+        ],
+        "ceo": "Manish Jaiswal",
+        "cfo": ""
+      },
       "active": true,
       "createdAt": "2026-01-30T16:32:52.469Z"
     }
@@ -69,20 +109,22 @@ GET {{base_url}}/api/v1/eapi/livedeals
 | `_id` | `string` | Unique deal identifier | `"697cdd483a415d16aca856a0"` |
 | `company_name` | `string` | Original company name | `"MoEngage Inc"` |
 | `final_company_name` | `string` | Standardized company name | `"MoEngage Inc"` |
-| `cin` | `string` | Company Identification Number (if available) | `"U74899HR2000PLC043893"` |
-| `key_country` | `string` | Country of the company | `"india"` |
-| `key_city` | `string` | City of operation | `"Bengaluru"` |
+| `cin` | `string` | Company Identification Number | `"U74899HR2000PLC043893"` |
+| `key_country` | `string` | Country of company | `"india"` |
+| `key_city` | `string` | City | `"Bengaluru"` |
 | `key_industry` | `string` | Primary industry | `"software"` |
-| `type_of_funding_source` | `string` | Type of funding or transaction | `"ipo-ofs"` |
+| `type_of_funding_source` | `string` | Funding / transaction type | `"ipo-ofs"` |
 | `title` | `string` | Deal headline | `"MoEngage receives NCLT nod..."` |
-| `deal_summary` | `string` | Summary of the deal | `"IPO comprising fresh issue..."` |
-| `funding_series` | `string` | Funding stage (if applicable) | `"IPO"` |
-| `deal_amount` | `number` | Numeric deal amount | `8000000000` |
-| `deal_currency` | `string` | Currency of deal | `"INR"` |
-| `deal_size` | `string` | Human-readable deal size | `"₹800 crore"` |
-| `date` | `string (ISO)` | Deal announcement date | `"2026-01-30T14:30:53"` |
-| `website_url` | `string` | Company website | `"https://eldecogroup.com"` |
-| `news_url` | `string` | Source article URL | `"https://www.theweek.in/..."` |
+| `deal_summary` | `string` | Deal summary | `"IPO comprising fresh issue..."` |
+| `funding_series` | `string` | Funding stage | `"IPO"` |
+| `deal_amount` | `number` | Numeric deal value | `8000000000` |
+| `deal_currency` | `string` | Currency | `"INR"` |
+| `deal_size` | `string` | Human-readable amount | `"₹800 crore"` |
+| `founders_promotors` | `object` | Founders and promoter details | `{...}` |
+| `founders_promotors.promoters` | `array` | Promoter list | `[{ name, designation, din }]` |
+| `founders_promotors.founders` | `array` | Founder list | `[{ name, designation, din }]` |
+| `founders_promotors.ceo` | `string` | CEO name | `"Ravi Dodda"` |
+| `founders_promotors.cfo` | `string` | CFO name | `"Narasimha Reddy"` |
 | `active` | `boolean` | Indicates if deal is active | `true` |
 | `createdAt` | `string (ISO)` | Record creation timestamp | `"2026-01-30T16:32:52.469Z"` |
 
