@@ -1,9 +1,19 @@
 POST {{base_url}}/api/v1/eapi/enrichment
 
-# Input 
- `{`
-    `"data":[["Deepinder Goyal","Zomato"],["Rishi Kumar","Saleasy.io"]]`
-`}`
+# Input
+
+```json
+{
+  "data": [
+    {
+      "name": "rishi kumar",
+      "company": "affluense",
+      "req_source": "linkedin",
+      "req_id": "123456789"
+    }
+  ]
+}
+```
 # Output 
 `{`<br>
     `"message":` `"Enrichment created successfully",`<br>
