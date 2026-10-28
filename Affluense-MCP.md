@@ -6,7 +6,18 @@ The Affluense MCP server lets AI assistants (such as Claude) look up prospects, 
 
 # Authentication
 
-Connect the server as a connector in your MCP client. Requests run as the authenticated Affluense user and organisation. <!-- TODO: confirm auth method (OAuth / API key headers) -->
+The Affluense MCP server uses OAuth. There is no API key or secret to configure.
+
+1. In your MCP client (for example Claude), add a new connector and enter the server URL: `https://api.affluense.ai/mcp`
+2. You are redirected to the Affluense login page.
+3. Sign in with your Affluense credentials, or choose **Sign in with Google**. Google sign-in is available on the Affluense login page.
+4. You are returned to your MCP client, and the connector is ready to use.
+
+Requests run as the signed-in Affluense user and organisation. Access, permissions and credit checks follow the same process as the Affluense REST API.
+
+# Credits
+
+Using the MCP server does not use any extra credits. Usage is part of your standard Affluense credits, and credit checks follow the same process as the Affluense REST API.
 
 # Tools
 
@@ -15,7 +26,7 @@ Connect the server as a connector in your MCP client. Requests run as the authen
 | `prospect_discovery`  | Find prospects/campaign targets from a plain-English query  | Object with matching `people` and counts    |
 | `get_latest_deals`    | Trending deals from public sources, with filters            | Object with `count` and `list` of deals     |
 | `get_contact_details` | Request a person's phone, email and other contact info      | Confirmation message and a link             |
-| `get_full_profile`    | Request a 360° profile of a person or company               | Link to the profile                         |
+| `get_full_profile`    | Request a 360° profile of a person or company               | Confirmation message and a link             |
 
 ---
 
@@ -287,4 +298,74 @@ Identify the person in **one** of three ways:
 |----------------|-----------|--------------------------------------------------------------------|-----------------------------------------|
 | `full_name`    | `string`  | Full name of the person                                            | `"Jane Doe"`                            |
 | `company_name` | `string`  | The person's company (required with `full_name`)                   | `"Example Pvt Ltd"`                     |
-| `linkedin_url` | `string`  | LinkedIn profile URL of the person, or LinkedIn
+| `linkedin_url` | `string`  | LinkedIn profile URL of the person, or LinkedIn URL of the company | `"https://www.linkedin.com/in/janedoe"` |
+| `din_number`   | `string`  | Director Identification Number (DIN)                               | `"01234567"`                            |
+
+```json
+{
+    "linkedin_url": "https://www.linkedin.com/in/janedoe"
+}
+```
+
+### Output
+
+The response is plain text: a confirmation message followed by a link.
+
+```
+Your request has been submitted. We're retrieving the contact details and they'll be ready shortly at the link.
+https://app.affluense.ai/openprofile/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx_XXXXXX
+```
+
+| **Part**  | **Type**  | **Purpose**                                                                              | **Sample**                                                                         |
+|-----------|-----------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Message   | `string`  | Confirms the request was submitted                                                       | `Your request has been submitted. ...`                                             |
+| Link      | `string`  | URL where the contact details can be viewed once they are ready (may take a short while) | `https://app.affluense.ai/openprofile/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx_XXXXXX` |
+
+---
+
+## 4. get_full_profile
+
+Creates a request to build a 360° enriched profile of a person or company, covering personal, professional and financial angles (background, career history, company affiliations, financial standing and other insights). As with contact details, the profile is **not returned in the response**. The response contains a link, and the user must open it to view the profile.
+
+### Input
+
+Same identification options as `get_contact_details`.
+
+| **Field**      | **Type**  | **Purpose**                                                        | **Sample**                              |
+|----------------|-----------|--------------------------------------------------------------------|-----------------------------------------|
+| `full_name`    | `string`  | Full name of the person                                            | `"Jane Doe"`                            |
+| `company_name` | `string`  | The person's company (required with `full_name`)                   | `"Example Pvt Ltd"`                     |
+| `linkedin_url` | `string`  | LinkedIn profile URL of the person, or LinkedIn URL of the company | `"https://www.linkedin.com/in/janedoe"` |
+| `din_number`   | `string`  | Director Identification Number (DIN)                               | `"01234567"`                            |
+
+```json
+{
+    "linkedin_url": "https://www.linkedin.com/in/janedoe"
+}
+```
+
+### Output
+
+The response is plain text: a confirmation message followed by a link.
+
+```
+Your request has been submitted. We're building the profile and it will be ready shortly at the link.
+https://app.affluense.ai/openprofile/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx_XXXXXX
+```
+
+| **Part**  | **Type**  | **Purpose**                                                                   | **Sample**                                                                         |
+|-----------|-----------|-------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| Message   | `string`  | Confirms the request was submitted                                            | `Your request has been submitted. ...`                                             |
+| Link      | `string`  | URL where the profile can be viewed once it is ready (may take a short while) | `https://app.affluense.ai/openprofile/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx_XXXXXX` |
+
+---
+
+# Notes
+
+- `get_contact_details` and `get_full_profile` return a link, not the data itself. The user must open the link to view the result. Results may take a short while to become available after the request.
+- Provide a single identifier option (name + company, LinkedIn URL, or DIN). A name alone is not enough.
+- `prospect_discovery` returns people matching the query. To get a person's contact details or full profile, pass their name and company, or LinkedIn URL, to `get_contact_details` or `get_full_profile`.
+- `get_latest_deals` returns an object with `count` and a `list` of deals. Without date filters it covers the last year, and without `deal_type` it includes all deal types.
+- Deal responses can be large (a one-month `funding` query returned 174 deals). Narrow with `search_query`, deal size or a shorter date range.
+- Contact fields in the deal object (`people_email`, `people_phone`, and similar) are masked. Use `get_contact_details` to request them.
+- Dates use `YYYY-MM-DD`.
