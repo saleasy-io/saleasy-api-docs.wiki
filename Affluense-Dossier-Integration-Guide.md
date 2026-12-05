@@ -23,8 +23,8 @@ sequenceDiagram
     API-->>CRM: uid
     Note over CRM: Store uid against the CRM record
 
-    API->>WH: Call webhook URL with params ?uid=...&stage=...
-    Note over WH: Map stage to your status (stage 5 = completed)
+    API->>WH: Calls your webhook URL
+    Note over WH: You receive uid and stage (stage 5 = completed)
 
     Note over CRM: Build URL: https://app.affluense.ai/openprofile/{uid}_{url_access_code}
 
@@ -39,35 +39,25 @@ sequenceDiagram
 | 1 | Log in | `POST {{base_url}}/api/v1/apilogin` returns a token. Send it as `Authorization: Bearer <token>` on every API call. |
 | 2 | Get the access code | `GET {{base_url}}/api/v1/eapi/enrichment/orgstatus` returns `url_access_code`. |
 | 3 | Request enrichment | Call the enrichment API for the person. Store the returned `uid` against the CRM record. |
-| 4 | Receive the webhook | Affluense calls your webhook URL with `uid` and `stage` as URL parameters. Map `stage` to your own status; `stage = 5` means completed. |
+| 4 | Receive the webhook | Affluense calls your webhook URL. You receive `uid` and `stage`; `stage = 5` means completed. |
 | 5 | Build the dossier URL | `https://app.affluense.ai/openprofile/{uid}_{url_access_code}` |
 | 6 | Show the dossier | Load the URL in an iframe or open it in a new tab. No login is needed. |
 
 ## Webhook
 
-Affluense calls your webhook URL and passes the `uid` and `stage` as URL parameters.
+Affluense calls your webhook URL. You receive:
 
-```
-https://your-domain.com/affluense-webhook?uid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&stage=5
-```
-
-| **Parameter** | **Purpose**                                                   | **Sample**      |
-|---------------|---------------------------------------------------------------|-----------------|
-| `uid`         | The `uid` returned when you requested enrichment              | `xxxxxxxx-...`  |
-| `stage`       | Current enrichment stage. Map it to your own status           | `5`             |
-
-| **Stage** | **Meaning**                         |
-|-----------|-------------------------------------|
-| `5`       | Completed: dossier is ready to view |
-| Other     | In progress                         |
+| **Field** | **Purpose**                                            |
+|-----------|--------------------------------------------------------|
+| `uid`     | The `uid` returned when you requested enrichment       |
+| `stage`   | Enrichment stage. `5` means completed                  |
 
 ```mermaid
 flowchart LR
-    A["Affluense backend"] -- "?uid=...&stage=..." --> B["Your webhook URL"]
-    B --> C["Find CRM record by uid"]
-    C --> D["Map stage to your status"]
-    D --> E{"stage = 5?"}
-    E -- Yes --> F["Completed: build dossier URL"]
+    A["Affluense backend"] --> B["Calls your webhook URL"]
+    B --> C["You receive uid and stage"]
+    C --> D{"stage = 5?"}
+    D -- Yes --> E["Completed: build dossier URL"]
 ```
 
 Setup:
