@@ -9,7 +9,7 @@ sequenceDiagram
     autonumber
     participant CRM as Your CRM / Backend
     participant API as Affluense API
-    participant WH as Your Webhook
+    participant WH as Your Webhook URL
     participant UI as Your CRM UI (iframe)
     participant DS as Affluense Dossier Page
 
@@ -17,19 +17,15 @@ sequenceDiagram
     API-->>CRM: token
 
     CRM->>API: GET /api/v1/eapi/enrichment/orgstatus (Bearer token)
-    API-->>CRM: url_access_code (cache it at org level)
+    API-->>CRM: url_access_code
 
     CRM->>API: Request enrichment for a person (Bearer token)
     API-->>CRM: uid
     Note over CRM: Store uid against the CRM record
 
-    loop As enrichment progresses
-        API->>WH: POST webhook { uid, stage }
-        WH-->>API: 200 OK
-    end
-    Note over WH: stage = 5 means enrichment is complete
+    API->>WH: Call webhook URL with params ?uid=...&stage=...
+    Note over WH: Map stage to your status (stage 5 = completed)
 
-    WH->>CRM: Mark record as ready
     Note over CRM: Build URL: https://app.affluense.ai/openprofile/{uid}_{url_access_code}
 
     UI->>DS: Load dossier URL in iframe
@@ -41,36 +37,44 @@ sequenceDiagram
 | **Step** | **What to do** | **Details** |
 |----------|----------------|-------------|
 | 1 | Log in | `POST {{base_url}}/api/v1/apilogin` returns a token. Send it as `Authorization: Bearer <token>` on every API call. |
-| 2 | Get the access code | `GET {{base_url}}/api/v1/eapi/enrichment/orgstatus` returns `url_access_code`. Cache it; it changes only when your organisation resets it. |
+| 2 | Get the access code | `GET {{base_url}}/api/v1/eapi/enrichment/orgstatus` returns `url_access_code`. |
 | 3 | Request enrichment | Call the enrichment API for the person. Store the returned `uid` against the CRM record. |
-| 4 | Receive the webhook | Affluense calls your webhook with `uid` and `stage`. `stage = 5` means enrichment is complete. |
+| 4 | Receive the webhook | Affluense calls your webhook URL with `uid` and `stage` as URL parameters. Map `stage` to your own status; `stage = 5` means completed. |
 | 5 | Build the dossier URL | `https://app.affluense.ai/openprofile/{uid}_{url_access_code}` |
 | 6 | Show the dossier | Load the URL in an iframe or open it in a new tab. No login is needed. |
 
-## Webhook setup
+## Webhook
+
+Affluense calls your webhook URL and passes the `uid` and `stage` as URL parameters.
+
+```
+https://your-domain.com/affluense-webhook?uid=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&stage=5
+```
+
+| **Parameter** | **Purpose**                                                   | **Sample**      |
+|---------------|---------------------------------------------------------------|-----------------|
+| `uid`         | The `uid` returned when you requested enrichment              | `xxxxxxxx-...`  |
+| `stage`       | Current enrichment stage. Map it to your own status           | `5`             |
+
+| **Stage** | **Meaning**                         |
+|-----------|-------------------------------------|
+| `5`       | Completed: dossier is ready to view |
+| Other     | In progress                         |
 
 ```mermaid
 flowchart LR
-    A["Build a webhook endpoint on your side"] --> B["Make sure it is reachable from the internet"]
-    B --> C["Give Affluense the webhook URL and any auth it needs, e.g. header + token"]
-    C --> D["Affluense backend calls it with uid and stage"]
+    A["Affluense backend"] -- "?uid=...&stage=..." --> B["Your webhook URL"]
+    B --> C["Find CRM record by uid"]
+    C --> D["Map stage to your status"]
     D --> E{"stage = 5?"}
-    E -- Yes --> F["Build dossier URL and show it"]
-    E -- No --> G["Wait for the next call"]
+    E -- Yes --> F["Completed: build dossier URL"]
 ```
 
-Sample payload:
+Setup:
 
-```json
-{
-    "uid": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-    "stage": 5
-}
-```
-
-- You build and host the webhook endpoint.
-- If your endpoint needs auth, share it when you register the URL; Affluense sends it on every call.
-- The endpoint must be publicly reachable from the internet.
+- Build a webhook endpoint on your side.
+- Make sure it is reachable from the internet.
+- Give Affluense the webhook URL, and the auth details if your endpoint needs any.
 
 ## Embedding
 
@@ -97,5 +101,5 @@ flowchart TD
 ```
 
 - The access code is managed at the **organisation level**, so every dossier link from your organisation uses the same code.
-- To revoke links, reset the access code in the Affluense platform. This invalidates **all** existing URLs at once; individual links cannot be revoked separately.
-- After a reset, fetch the new `url_access_code` from `orgstatus` and rebuild your stored URLs. Store the `uid` rather than the full URL so this is easy.
+- To revoke links, reset the access code in the Affluense platform. This invalidates **all** existing URLs at once.
+- After a reset, fetch the new `url_access_code` from `orgstatus` and rebuild your URLs. Store the `uid` rather than the full URL so this is easy.
