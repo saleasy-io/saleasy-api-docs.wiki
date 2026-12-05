@@ -38,7 +38,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
         "user_name": "***",
         "user_email": "***",
         "user_city": "Bengaluru",
-        "user_country": "India"
+        "user_country": "India",
+        "url_access_code": "xxxxxxxx"
     }
 }
 ```
@@ -61,6 +62,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 | `user_email`                  | `string`  | Email of the authenticated user                                           | `***`                                           |
 | `user_city`                   | `string`  | City of the authenticated user                                            | `Bengaluru`                                     |
 | `user_country`                | `string`  | Country of the authenticated user                                         | `India`                                         |
+| `url_access_code`             | `string`  | Access code for the organisation's URL access                             | `xxxxxxxx`                                      |
 
 # Errors
 
@@ -76,4 +78,4 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 - Credit expiry timestamps are in UTC.
 - When `user_level_credit` is `false`, credits are shared across the organisation and `user_contact_credit` / `user_ai_enrichment_credit` are `0`.
-- In the samples, personal information (user name and email) is replaced with `***`.
+- In the samples, personal information (user name and email) is replaced with `***`, and the access code with `xxxxxxxx`.
