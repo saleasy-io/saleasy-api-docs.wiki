@@ -1,4 +1,8 @@
-GET {{base_url}}/api/v1/eapi/enrichment/orgstatus
+# Organisation Status
+
+`GET {{base_url}}/api/v1/eapi/enrichment/orgstatus`
+
+Returns the organisation's plan and credit balances (contact and AI enrichment, with expiry dates), along with the authenticated user's credit allocation and details.
 
 # Authentication
 
@@ -31,8 +35,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
         "user_level_credit": false,
         "user_contact_credit": 0,
         "user_ai_enrichment_credit": 0,
-        "user_name": "Jane Doe",
-        "user_email": "xxxx@xxxxx",
+        "user_name": "***",
+        "user_email": "***",
         "user_city": "Bengaluru",
         "user_country": "India"
     }
@@ -41,22 +45,22 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 # Definition
 
-| **Field**                     | **Type**  | **Purpose**                                                         | **Sample**                   |
-|-------------------------------|-----------|---------------------------------------------------------------------|------------------------------|
-| `message`                     | `string`  | Response message indicating request status                          | `"Organisation status retrieved successfully."` |
-| `data`                        | `object`  | Contains organisation plan, credit balances and user details        |                              |
-| `organisation_plan`           | `string`  | Subscription plan of the organisation                               | `enterprise`                 |
-| `contact_credit`              | `number`  | Remaining contact credits for the organisation                      | `25252`                      |
-| `contact_credit_expiry`       | `string`  | Expiry date of the contact credits (ISO 8601, UTC)                  | `2027-08-30T18:30:00.000Z`   |
-| `ai_enrichment_credit`        | `number`  | Remaining AI enrichment credits for the organisation                | `3828`                       |
-| `ai_enrichment_credit_expiry` | `string`  | Expiry date of the AI enrichment credits (ISO 8601, UTC)            | `2027-08-30T18:30:00.000Z`   |
-| `user_level_credit`           | `boolean` | Whether credits are allocated per user instead of organisation-wide | `false`                      |
-| `user_contact_credit`         | `number`  | Contact credits allocated to this user (when user-level is enabled) | `0`                          |
-| `user_ai_enrichment_credit`   | `number`  | AI enrichment credits allocated to this user (when user-level is enabled) | `0`                    |
-| `user_name`                   | `string`  | Name of the authenticated user                                      | `Jane Doe`                   |
-| `user_email`                  | `string`  | Email of the authenticated user                                     | `xxxx@xxxxx`                 |
-| `user_city`                   | `string`  | City of the authenticated user                                      | `Bengaluru`                  |
-| `user_country`                | `string`  | Country of the authenticated user                                   | `India`                      |
+| **Field**                     | **Type**  | **Purpose**                                                               | **Sample**                                      |
+|-------------------------------|-----------|---------------------------------------------------------------------------|-------------------------------------------------|
+| `message`                     | `string`  | Response message indicating request status                                | `"Organisation status retrieved successfully."` |
+| `data`                        | `object`  | Contains organisation plan, credit balances and user details              |                                                 |
+| `organisation_plan`           | `string`  | Subscription plan of the organisation                                     | `enterprise`                                    |
+| `contact_credit`              | `number`  | Remaining contact credits for the organisation                            | `25252`                                         |
+| `contact_credit_expiry`       | `string`  | Expiry date of the contact credits (ISO 8601, UTC)                        | `2027-08-30T18:30:00.000Z`                      |
+| `ai_enrichment_credit`        | `number`  | Remaining AI enrichment credits for the organisation                      | `3828`                                          |
+| `ai_enrichment_credit_expiry` | `string`  | Expiry date of the AI enrichment credits (ISO 8601, UTC)                  | `2027-08-30T18:30:00.000Z`                      |
+| `user_level_credit`           | `boolean` | Whether credits are allocated per user instead of organisation-wide       | `false`                                         |
+| `user_contact_credit`         | `number`  | Contact credits allocated to this user (when user-level is enabled)       | `0`                                             |
+| `user_ai_enrichment_credit`   | `number`  | AI enrichment credits allocated to this user (when user-level is enabled) | `0`                                             |
+| `user_name`                   | `string`  | Name of the authenticated user                                            | `***`                                           |
+| `user_email`                  | `string`  | Email of the authenticated user                                           | `***`                                           |
+| `user_city`                   | `string`  | City of the authenticated user                                            | `Bengaluru`                                     |
+| `user_country`                | `string`  | Country of the authenticated user                                         | `India`                                         |
 
 # Errors
 
@@ -72,3 +76,4 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 
 - Credit expiry timestamps are in UTC.
 - When `user_level_credit` is `false`, credits are shared across the organisation and `user_contact_credit` / `user_ai_enrichment_credit` are `0`.
+- In the samples, personal information (user name and email) is replaced with `***`.
